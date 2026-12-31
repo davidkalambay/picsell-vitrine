@@ -56,66 +56,67 @@ export const ScrollytellingSection: React.FC = () => {
                 });
             }
         });
+    }, { scope: containerRef });
 
-        // Amelia's Idea 02: Soft GSAP Magnetic Scroll-Snap to center active card
-        if (settings.scrollSnap && containerRef.current) {
-            const cardIds = ["story-marketing", "story-automation", "story-development", "story-data"];
+    // Amelia's Idea 02: Soft GSAP Magnetic Scroll-Snap to center active card
+    React.useEffect(() => {
+        if (!settings.scrollSnap || settings.reducedMotion || !containerRef.current) return;
 
-            const snapTrigger = ScrollTrigger.create({
-                trigger: containerRef.current,
-                start: "top top",
-                end: "bottom bottom",
-                snap: {
-                    snapTo: (value, self) => {
-                        if (!self) return value;
-                        const totalDist = self.end - self.start;
-                        if (!totalDist || totalDist <= 0) return value;
+        const cardIds = ["story-marketing", "story-automation", "story-development", "story-data"];
 
-                        const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
-                        const windowH = window.innerHeight;
+        const snapTrigger = ScrollTrigger.create({
+            trigger: containerRef.current,
+            start: "top top",
+            end: "bottom bottom",
+            snap: {
+                snapTo: (value, self) => {
+                    if (!self) return value;
+                    const totalDist = self.end - self.start;
+                    if (!totalDist || totalDist <= 0) return value;
 
-                        const snapProgresses = cardIds.map((id) => {
-                            const el = document.getElementById(id);
-                            if (!el) return null;
-                            const rect = el.getBoundingClientRect();
-                            const cardAbsCenter = currentScroll + rect.top + rect.height / 2;
-                            const targetScroll = cardAbsCenter - windowH / 2;
-                            const prog = (targetScroll - self.start) / totalDist;
-                            return Math.max(0, Math.min(1, prog));
-                        }).filter((p): p is number => p !== null);
+                    const currentScroll = window.pageYOffset || document.documentElement.scrollTop;
+                    const windowH = window.innerHeight;
 
-                        if (snapProgresses.length === 0) return value;
+                    const snapProgresses = cardIds.map((id) => {
+                        const el = document.getElementById(id);
+                        if (!el) return null;
+                        const rect = el.getBoundingClientRect();
+                        const cardAbsCenter = currentScroll + rect.top + rect.height / 2;
+                        const targetScroll = cardAbsCenter - windowH / 2;
+                        const prog = (targetScroll - self.start) / totalDist;
+                        return Math.max(0, Math.min(1, prog));
+                    }).filter((p): p is number => p !== null);
 
-                        let closest = value;
-                        let minDiff = Infinity;
+                    if (snapProgresses.length === 0) return value;
 
-                        snapProgresses.forEach((p) => {
-                            const diff = Math.abs(p - value);
-                            if (diff < minDiff) {
-                                minDiff = diff;
-                                closest = p;
-                            }
-                        });
+                    let closest = value;
+                    let minDiff = Infinity;
 
-                        // Gently snap if within proximity threshold
-                        if (minDiff < 0.18) {
-                            return closest;
+                    snapProgresses.forEach((p) => {
+                        const diff = Math.abs(p - value);
+                        if (diff < minDiff) {
+                            minDiff = diff;
+                            closest = p;
                         }
-                        return value;
-                    },
-                    duration: { min: 0.25, max: 0.55 },
-                    delay: 0.12,
-                    ease: "power2.out",
-                    inertia: false,
+                    });
+
+                    // Gently snap if within proximity threshold
+                    if (minDiff < 0.18) {
+                        return closest;
+                    }
+                    return value;
                 },
-            });
+                duration: { min: 0.25, max: 0.55 },
+                delay: 0.12,
+                ease: "power2.out",
+                inertia: false,
+            },
+        });
 
-            return () => {
-                snapTrigger.kill();
-            };
-        }
-
-    }, { scope: containerRef, dependencies: [settings.scrollSnap] });
+        return () => {
+            snapTrigger.kill();
+        };
+    }, [settings.scrollSnap, settings.reducedMotion]);
 
     // Amelia's Idea 06 & Winston 03: Multilayer 3D Parallax with Responsive MatchMedia
     useGSAP(() => {
