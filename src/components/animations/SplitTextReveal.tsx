@@ -127,6 +127,7 @@ export const SplitTextReveal: React.FC<SplitTextRevealProps> = ({
         {
             scope: containerRef,
             dependencies: [settings.splitTextReveal, isActive, trigger, delay, duration, stagger, selectedEase],
+            revertOnUpdate: true,
         }
     );
 

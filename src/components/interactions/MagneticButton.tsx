@@ -94,7 +94,7 @@ const MagneticButtonComponent: React.FC<MagneticButtonProps> = ({
             el.removeEventListener("mousemove", handleMouseMove);
             el.removeEventListener("mouseleave", handleMouseLeave);
         };
-    }, { scope: buttonRef, dependencies: [settings.magneticButtons, strength, textStrength] });
+    }, { scope: buttonRef, dependencies: [settings.magneticButtons, strength, textStrength], revertOnUpdate: true });
 
     const sharedClassName = `inline-flex items-center justify-center select-none relative ${className}`;
     const sharedStyle: React.CSSProperties = {

@@ -131,7 +131,7 @@ const ScrollytellingEngineComponent: React.FC<ScrollytellingEngineProps> = ({ ac
             playDrawAnimation();
         }
 
-    }, { scope: container, dependencies: [settings.drawSvgIntro, drawSvgKey] });
+    }, { scope: container, dependencies: [settings.drawSvgIntro, drawSvgKey], revertOnUpdate: true });
 
     // Synchronized Clockwork Rotation Scrubbing - Winston 03 & 06: GSAP MatchMedia + Modular Config
     useGSAP(() => {
@@ -187,7 +187,7 @@ const ScrollytellingEngineComponent: React.FC<ScrollytellingEngineProps> = ({ ac
         return () => {
             tl.kill();
         };
-    }, { scope: container, dependencies: [settings.scrubSpeed, settings.matchMediaResponsive, settings.reducedMotion] });
+    }, { scope: container, dependencies: [settings.scrubSpeed, settings.matchMediaResponsive, settings.reducedMotion], revertOnUpdate: true });
 
     // Active state styles with dynamic neon glow
     const getStyle = (sectionKey: ServiceModuleKey) => {

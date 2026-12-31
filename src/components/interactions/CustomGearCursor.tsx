@@ -143,7 +143,7 @@ const CustomGearCursorComponent: React.FC = () => {
             document.body.removeEventListener("mouseleave", onMouseLeave);
             document.body.removeEventListener("mouseenter", onMouseEnter);
         };
-    }, { dependencies: [settings.gearCursor, isTouchDevice, isVisible, isHovered] });
+    }, { dependencies: [settings.gearCursor, settings.reducedMotion, isTouchDevice, isVisible, isHovered], revertOnUpdate: true });
 
     // Animate hover state transitions
     useEffect(() => {

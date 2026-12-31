@@ -59,7 +59,7 @@ export default function Home() {
     });
 
     return () => st.kill();
-  }, { scope: mainRef, dependencies: [settings.themeMode] });
+  }, { scope: mainRef, dependencies: [settings.themeMode], revertOnUpdate: true });
 
   // Amelia's Idea 07: Clockwork Mechanical Entrance Sequence for the Hero
   useGSAP(() => {
@@ -118,7 +118,7 @@ export default function Home() {
       ease: "back.out(2)",
     }, 0.85);
 
-  }, { scope: mainRef, dependencies: [settings.heroMechanicalIntro, heroIntroKey] });
+  }, { scope: mainRef, dependencies: [settings.heroMechanicalIntro, heroIntroKey], revertOnUpdate: true });
 
   // Continuous subtle watermark gears rotation
   useGSAP(() => {
@@ -139,7 +139,7 @@ export default function Home() {
       ease: "none",
       transformOrigin: "center center",
     });
-  }, { scope: mainRef, dependencies: [settings.reducedMotion] });
+  }, { scope: mainRef, dependencies: [settings.reducedMotion], revertOnUpdate: true });
 
   return (
     <main

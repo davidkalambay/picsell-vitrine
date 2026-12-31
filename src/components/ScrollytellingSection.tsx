@@ -198,7 +198,7 @@ export const ScrollytellingSection: React.FC = () => {
         });
 
         return () => mm.revert();
-    }, { scope: containerRef, dependencies: [settings.parallaxBadges, settings.matchMediaResponsive] });
+    }, { scope: containerRef, dependencies: [settings.parallaxBadges, settings.matchMediaResponsive], revertOnUpdate: true });
 
     const renderNumber = (num: string, sectionId: SectionType, colorHex: string) => {
         const isActive = activeSection === sectionId;

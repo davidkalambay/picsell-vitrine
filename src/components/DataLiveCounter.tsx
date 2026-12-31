@@ -67,7 +67,7 @@ const DataLiveCounterComponent: React.FC<DataLiveCounterProps> = ({ isActive }) 
             "-=0.2"
         );
 
-    }, { scope: containerRef, dependencies: [isActive, settings.dataLiveCounter] });
+    }, { scope: containerRef, dependencies: [isActive, settings.dataLiveCounter], revertOnUpdate: true });
 
     if (!settings.dataLiveCounter) return null;
 
