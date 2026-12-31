@@ -18,8 +18,10 @@
   --glass-border: rgba(255, 255, 255, 0.6);
 }
 
+html,
 body {
   margin: 0;
+  overflow-x: hidden;
   background: var(--bg);
   color: var(--text);
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";

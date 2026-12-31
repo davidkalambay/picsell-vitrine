@@ -72,13 +72,13 @@ export function RoiDashboardShowcase() {
 
         {/* Mode Switcher Tabs */}
         <div className="flex justify-center mb-10">
-          <div role="tablist" className="inline-flex p-1 rounded-2xl bg-white/[0.03] border border-white/10 font-mono text-xs">
+          <div role="tablist" className="flex flex-wrap sm:inline-flex justify-center gap-1 w-full sm:w-auto max-w-full p-1 rounded-2xl bg-white/[0.03] border border-white/10 font-mono text-xs">
             <button
               id="tab-roi-simulator"
               role="tab"
               aria-selected={activeTab === "simulator"}
               onClick={() => setActiveTab("simulator")}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold tracking-wider transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-xl font-bold tracking-wider transition-all cursor-pointer ${
                 activeTab === "simulator"
                   ? "bg-white text-slate-950 shadow-lg"
                   : "text-slate-400 hover:text-white"
@@ -92,7 +92,7 @@ export function RoiDashboardShowcase() {
               role="tab"
               aria-selected={activeTab === "cockpit"}
               onClick={() => setActiveTab("cockpit")}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold tracking-wider transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-xl font-bold tracking-wider transition-all cursor-pointer ${
                 activeTab === "cockpit"
                   ? "bg-white text-slate-950 shadow-lg"
                   : "text-slate-400 hover:text-white"
@@ -106,7 +106,7 @@ export function RoiDashboardShowcase() {
               role="tab"
               aria-selected={activeTab === "demo"}
               onClick={() => setActiveTab("demo")}
-              className={`flex items-center gap-2 px-5 py-2.5 rounded-xl font-bold tracking-wider transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-3.5 py-2 sm:px-5 sm:py-2.5 rounded-xl font-bold tracking-wider transition-all cursor-pointer ${
                 activeTab === "demo"
                   ? "bg-white text-slate-950 shadow-lg"
                   : "text-slate-400 hover:text-white"

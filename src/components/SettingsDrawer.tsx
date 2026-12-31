@@ -39,6 +39,10 @@ export const SettingsDrawer: React.FC = () => {
         { id: "all", label: "Tout (30)", icon: "⚙️", count: 30, color: "var(--pic-gold,#fdb913)" },
     ];
 
+    if (process.env.NODE_ENV === "production") {
+        return null;
+    }
+
     return (
         <>
             {/* Floating Settings Button (Gear Icon) */}
