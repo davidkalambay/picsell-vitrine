@@ -6,7 +6,7 @@ import { useSiteSettings } from "@/context/SettingsContext";
 const NoiseOverlayComponent: React.FC = () => {
     const { settings } = useSiteSettings();
 
-    if (!settings.noiseOverlay) return null;
+    if (!settings.noiseOverlay || settings.performanceMode) return null;
 
     // Mapping opacity by intensity mode
     const opacityClass =

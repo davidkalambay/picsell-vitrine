@@ -141,4 +141,32 @@ html.gsap-ready .gsap-cloak {
   filter: none !important;
 }
 
+/* Sally 02: Toggle Glassmorphism */
+.no-glassmorphism [class*="backdrop-blur"] {
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+}
+
+/* Winston 02: Toggle GPU Hardware Acceleration */
+.no-gpu-accel .gpu-accelerated,
+.no-gpu-accel .gear-gpu-layer {
+  will-change: auto !important;
+  backface-visibility: visible !important;
+  -webkit-backface-visibility: visible !important;
+}
+
+/* Winston 09: Performance Mode (simplify heavy blurs) */
+.perf-mode .blur-\[100px\],
+.perf-mode .blur-3xl,
+.perf-mode .blur-2xl {
+  filter: none !important;
+  opacity: 0.12 !important;
+}
+
+/* Winston 05: Lazy Hydration / Off-screen painting deferral */
+.lazy-hydration main > section:not(#hero-section) {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 700px;
+}
+
 

@@ -6,7 +6,7 @@ import { useSiteSettings } from "@/context/SettingsContext";
 const BlueprintGridComponent: React.FC = () => {
     const { settings } = useSiteSettings();
 
-    if (!settings.blueprintGrid) return null;
+    if (!settings.blueprintGrid || settings.performanceMode) return null;
 
     return (
         <div

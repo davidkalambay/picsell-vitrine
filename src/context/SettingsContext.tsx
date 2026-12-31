@@ -252,6 +252,16 @@ export const SettingsProvider: React.FC<{ children: React.ReactNode }> = ({ chil
         }
     }, [settings.reducedMotion]);
 
+    // Apply glassmorphism, GPU acceleration, performanceMode & lazyHydration root classes
+    useEffect(() => {
+        if (typeof document === "undefined") return;
+        const root = document.documentElement.classList;
+        root.toggle("no-glassmorphism", !settings.glassmorphism);
+        root.toggle("no-gpu-accel", !settings.gpuAcceleration);
+        root.toggle("perf-mode", settings.performanceMode);
+        root.toggle("lazy-hydration", settings.lazyHydration);
+    }, [settings.glassmorphism, settings.gpuAcceleration, settings.performanceMode, settings.lazyHydration]);
+
     // Save to localStorage when settings change
     useEffect(() => {
         if (!isLoaded) return;
