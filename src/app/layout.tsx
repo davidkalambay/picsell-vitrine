@@ -39,6 +39,10 @@ const quicksand = Quicksand({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.picsell.agency"),
+  alternates: {
+    canonical: "/",
+  },
   title: "Picsell Agency — Precision in Progress | Haute Ingénierie & Automatisation IA",
   description: "Bureau d'ingénierie logicielle et de marketing de précision horlogère à Kinshasa, RDC. Next.js 15, IA multimodale, orchestration n8n et architecture cookieless.",
   keywords: ["Picsell Agency", "David Kalambay", "Ingénierie logicielle Kinshasa", "Next.js RDC", "Automatisation IA n8n", "Marketing de précision", "Horlogerie logicielle"],

@@ -72,7 +72,12 @@ const NavbarComponent: React.FC<NavbarProps> = ({ isDark = false }) => {
         };
         window.addEventListener("scroll", handleScroll, { passive: true });
         handleScroll();
-        return () => window.removeEventListener("scroll", handleScroll);
+        const isDarkNav = isDark || isScrolled;
+    const navLinkClass = isDarkNav
+        ? "px-3 py-1.5 rounded-full text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-all whitespace-nowrap"
+        : "px-3 py-1.5 rounded-full text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-all whitespace-nowrap";
+
+    return () => window.removeEventListener("scroll", handleScroll);
     }, []);
 
     // Close mobile menu on resize to desktop
@@ -83,7 +88,12 @@ const NavbarComponent: React.FC<NavbarProps> = ({ isDark = false }) => {
             }
         };
         window.addEventListener("resize", handleResize);
-        return () => window.removeEventListener("resize", handleResize);
+        const isDarkNav = isDark || isScrolled;
+    const navLinkClass = isDarkNav
+        ? "px-3 py-1.5 rounded-full text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-all whitespace-nowrap"
+        : "px-3 py-1.5 rounded-full text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-all whitespace-nowrap";
+
+    return () => window.removeEventListener("resize", handleResize);
     }, []);
 
     // Dropdown hover helpers
@@ -97,6 +107,11 @@ const NavbarComponent: React.FC<NavbarProps> = ({ isDark = false }) => {
             setIsDropdownOpen(false);
         }, 200);
     };
+
+    const isDarkNav = isDark || isScrolled;
+    const navLinkClass = isDarkNav
+        ? "px-3 py-1.5 rounded-full text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-all whitespace-nowrap"
+        : "px-3 py-1.5 rounded-full text-xs font-semibold text-slate-700 hover:text-slate-950 hover:bg-slate-100 transition-all whitespace-nowrap";
 
     return (
         <>
@@ -170,7 +185,7 @@ const NavbarComponent: React.FC<NavbarProps> = ({ isDark = false }) => {
                         {/* Accueil */}
                         <Link
                             href="/"
-                            className="px-3 py-1.5 rounded-full text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+                            className={navLinkClass}
                         >
                             Accueil
                         </Link>
@@ -186,10 +201,12 @@ const NavbarComponent: React.FC<NavbarProps> = ({ isDark = false }) => {
                                 aria-expanded={isDropdownOpen}
                                 aria-haspopup="true"
                                 onClick={() => setIsDropdownOpen(!isDropdownOpen)}
-                                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all ${
+                                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-full text-xs font-semibold transition-all whitespace-nowrap ${
                                     isDropdownOpen
                                         ? "text-[var(--pic-turquoise,#3dbcc7)] bg-white/10"
-                                        : "text-slate-300 hover:text-white hover:bg-white/5"
+                                        : isDarkNav
+                                            ? "text-slate-300 hover:text-white hover:bg-white/5"
+                                            : "text-slate-700 hover:text-slate-950 hover:bg-slate-100"
                                 }`}
                             >
                                 <span>Expertises</span>
@@ -250,7 +267,7 @@ const NavbarComponent: React.FC<NavbarProps> = ({ isDark = false }) => {
                         {/* Preuves / Cas Réels */}
                         <a
                             href="/#portfolio-garde-temps"
-                            className="px-3 py-1.5 rounded-full text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+                            className={navLinkClass}
                         >
                             Preuves d&apos;Exécution
                         </a>
@@ -258,7 +275,7 @@ const NavbarComponent: React.FC<NavbarProps> = ({ isDark = false }) => {
                         {/* Simulateur ROI */}
                         <a
                             href="/#roi-dashboard-showcase"
-                            className="px-3 py-1.5 rounded-full text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+                            className={navLinkClass}
                         >
                             Simulateur ROI
                         </a>
@@ -266,7 +283,7 @@ const NavbarComponent: React.FC<NavbarProps> = ({ isDark = false }) => {
                         {/* Insights */}
                         <Link
                             href="/insights"
-                            className="px-3 py-1.5 rounded-full text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+                            className={navLinkClass}
                         >
                             Insights
                         </Link>
@@ -274,24 +291,28 @@ const NavbarComponent: React.FC<NavbarProps> = ({ isDark = false }) => {
                         {/* À Propos */}
                         <Link
                             href="/a-propos"
-                            className="px-3 py-1.5 rounded-full text-xs font-semibold text-slate-300 hover:text-white hover:bg-white/5 transition-all"
+                            className={navLinkClass}
                         >
                             À Propos
                         </Link>
                     </div>
 
                     {/* Desktop Right Action: Quick Consultation CTA */}
-                    <div className="hidden lg:flex items-center gap-3">
+                    <div className="hidden lg:flex items-center gap-3 shrink-0">
                         <MagneticButton
                             href="/#footer-contact"
                             strength={0.25}
-                            className="px-4 py-2 rounded-full text-xs font-bold bg-white text-slate-950 hover:bg-[var(--pic-gold,#fdb913)] hover:text-slate-950 transition-all shadow-sm flex items-center gap-1.5"
+                            className={`px-4 py-2 rounded-full text-xs font-bold hover:bg-[var(--pic-gold,#fdb913)] hover:text-slate-950 transition-all shadow-sm whitespace-nowrap ${
+                                isDarkNav ? "bg-white text-slate-950" : "bg-slate-900 text-white"
+                            }`}
                             onClick={() => {
                                 trackEvent("cta_click", { target: "consultation", location: "navbar" });
                             }}
                         >
-                            <span>Cadrage Stratégique</span>
-                            <Sparkles className="w-3.5 h-3.5" />
+                            <span className="inline-flex items-center gap-2 whitespace-nowrap">
+                                <span>Cadrage Stratégique</span>
+                                <Sparkles className="w-3.5 h-3.5 shrink-0" />
+                            </span>
                         </MagneticButton>
                     </div>
 
@@ -303,7 +324,11 @@ const NavbarComponent: React.FC<NavbarProps> = ({ isDark = false }) => {
                             aria-expanded={isMobileMenuOpen}
                             aria-controls="mobile-navigation-drawer"
                             aria-label={isMobileMenuOpen ? "Fermer le menu de navigation" : "Ouvrir le menu de navigation"}
-                            className="min-h-[44px] min-w-[44px] p-2 rounded-full bg-white/5 hover:bg-white/10 flex items-center justify-center text-white transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pic-turquoise,#3dbcc7)]"
+                            className={`min-h-[44px] min-w-[44px] p-2 rounded-full flex items-center justify-center transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--pic-turquoise,#3dbcc7)] ${
+                                isDarkNav
+                                    ? "bg-white/5 hover:bg-white/10 text-white"
+                                    : "bg-slate-100 hover:bg-slate-200 text-slate-900"
+                            }`}
                         >
                             {isMobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                         </button>

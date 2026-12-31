@@ -162,7 +162,7 @@ export default function Home() {
         <div className="absolute inset-0 overflow-hidden pointer-events-none -z-0">
           <svg
             id="hero-gear-left"
-            className="hero-gear-watermark absolute -left-20 -top-10 w-96 h-96 text-slate-400 dark:text-white"
+            className={`hero-gear-watermark absolute -left-20 -top-10 w-96 h-96 ${isDarkMode ? "text-white" : "text-slate-400"}`}
             viewBox="0 0 100 100"
             fill="none"
             stroke="currentColor"
@@ -218,7 +218,9 @@ export default function Home() {
           stagger={0.045}
           duration={0.7}
           flavor="clockwork"
-          className="text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight mb-6 leading-[1.08] text-slate-900 font-sora relative z-10"
+          className={`text-4xl sm:text-6xl lg:text-7xl font-black tracking-tight mb-6 leading-[1.08] font-sora relative z-10 transition-colors duration-500 ${
+            isDarkMode ? "text-white" : "text-slate-900"
+          }`}
         >
           La précision, moteur de votre{" "}
           <span className="bg-gradient-to-r from-[var(--pic-blue,#0089d0)] via-[var(--pic-turquoise,#3dbcc7)] to-[var(--pic-orange,#f37021)] bg-clip-text text-transparent">
@@ -233,14 +235,23 @@ export default function Home() {
           stagger={0.015}
           duration={0.6}
           flavor="smooth"
-          className="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto mb-8 leading-relaxed font-normal relative z-10"
+          className={`text-base sm:text-lg max-w-2xl mx-auto mb-8 leading-relaxed font-normal relative z-10 transition-colors duration-500 ${
+            isDarkMode ? "text-slate-300" : "text-slate-600"
+          }`}
         >
           Nous concevons les architectures digitales, marketing et data qui automatisent votre croissance. Une ingénierie d&apos;élite opérée depuis Kinshasa pour les entreprises exigeantes et la diaspora.
         </SplitTextReveal>
 
         {/* Technical Monospace Metadata HUD (Sally's Idea 09) */}
         {settings.extremeTypography && (
-          <div id="hero-hud" className="mb-10 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-4 px-4 py-1.5 rounded-full bg-slate-100 dark:bg-white/[0.03] border border-slate-200 dark:border-white/10 font-mono text-[10px] sm:text-[11px] tracking-widest text-slate-400 uppercase select-none relative z-10">
+          <div
+            id="hero-hud"
+            className={`mb-10 inline-flex flex-wrap items-center justify-center gap-2 sm:gap-4 px-4 py-1.5 rounded-full border font-mono text-[10px] sm:text-[11px] tracking-widest uppercase select-none relative z-10 transition-colors duration-500 ${
+              isDarkMode
+                ? "bg-white/[0.04] border-white/10 text-slate-300"
+                : "bg-slate-100 border-slate-200 text-slate-600"
+            }`}
+          >
             <span>SYS_ID // PICSELL_HQ</span>
             <span className="opacity-40">•</span>
             <span>GEO // KINSHASA (4.32°S 15.30°E)</span>
@@ -265,7 +276,11 @@ export default function Home() {
             href="#roi-dashboard-showcase"
             strength={0.3}
             textStrength={0.15}
-            className="px-7 py-3.5 rounded-full text-sm font-bold border-2 border-slate-200 text-slate-900 hover:border-slate-900 hover:-translate-y-0.5 transition-all"
+            className={`px-7 py-3.5 rounded-full text-sm font-bold border-2 hover:-translate-y-0.5 transition-all ${
+              isDarkMode
+                ? "border-white/20 text-white hover:border-white"
+                : "border-slate-200 text-slate-900 hover:border-slate-900"
+            }`}
             onClick={() => {
               trackEvent("cta_click", { target: "audit", location: "hero" });
             }}

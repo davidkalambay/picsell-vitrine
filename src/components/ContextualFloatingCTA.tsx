@@ -24,9 +24,6 @@ const ContextualFloatingCTAComponent: React.FC = () => {
     useEffect(() => {
         const handleScroll = () => {
             const scrollY = window.scrollY;
-            // Only show after scrolling down 200px
-            setIsVisible(scrollY > 200);
-
             const marketingEl = document.getElementById("story-marketing");
             const automationEl = document.getElementById("story-automation");
             const developmentEl = document.getElementById("story-development");
@@ -37,6 +34,10 @@ const ContextualFloatingCTAComponent: React.FC = () => {
 
             const triggerLine = window.innerHeight * 0.70;
             const bottomLine = window.innerHeight * 0.30;
+            const footerInView = Boolean(footerEl && footerEl.getBoundingClientRect().top <= triggerLine);
+
+            // Only show after scrolling down 200px and before reaching the footer contact form
+            setIsVisible(scrollY > 200 && !footerInView);
 
             if (footerEl && footerEl.getBoundingClientRect().top <= triggerLine) {
                 setCurrentCta({
@@ -105,32 +106,32 @@ const ContextualFloatingCTAComponent: React.FC = () => {
     if (!settings.floatingCta || !isVisible) return null;
 
     return (
-        <aside aria-label="Action contextuelle" className="fixed bottom-6 left-6 z-40 animate-fade-in pointer-events-auto">
+        <aside aria-label="Action contextuelle" className="fixed bottom-4 left-4 z-40 animate-fade-in pointer-events-auto">
             <MagneticButton
                 href="#footer-contact"
                 strength={0.3}
                 textStrength={0.15}
-                className="group flex items-center gap-3 px-4 py-2.5 sm:px-5 sm:py-3 rounded-full bg-slate-950/85 hover:bg-slate-900/95 text-white backdrop-blur-2xl border border-white/15 shadow-[0_12px_36px_rgba(0,0,0,0.5)] transition-all duration-300 hover:scale-105 active:scale-95"
+                className="group flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-slate-950/85 hover:bg-slate-900/95 text-white backdrop-blur-2xl border border-white/15 shadow-[0_12px_36px_rgba(0,0,0,0.5)] transition-all duration-300 hover:scale-105 active:scale-95"
                 style={{
                     boxShadow: `0 10px 30px -5px ${currentCta.color}33`,
                     borderColor: `${currentCta.color}55`,
                 }}
             >
                 {/* Status Dot with Glow */}
-                <span className="relative flex h-3 w-3 shrink-0 mr-2">
+                <span className="relative flex h-2.5 w-2.5 shrink-0 mr-2">
                     <span
                         className="animate-ping absolute inline-flex h-full w-full rounded-full opacity-75"
                         style={{ backgroundColor: currentCta.color }}
                     />
                     <span
-                        className="relative inline-flex rounded-full h-3 w-3"
+                        className="relative inline-flex rounded-full h-2.5 w-2.5"
                         style={{ backgroundColor: currentCta.color }}
                     />
                 </span>
 
                 {/* Text Block */}
                 <div className="flex flex-col text-left mr-2">
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-1.5">
                         <span
                             className="text-[9px] font-mono font-bold tracking-widest uppercase px-1.5 py-0.2 rounded"
                             style={{
@@ -140,11 +141,11 @@ const ContextualFloatingCTAComponent: React.FC = () => {
                         >
                             {currentCta.badge}
                         </span>
-                        <span className="text-xs sm:text-sm font-extrabold font-sora tracking-tight text-white group-hover:text-white transition-colors">
+                        <span className="text-xs font-extrabold font-sora tracking-tight text-white group-hover:text-white transition-colors whitespace-nowrap">
                             {currentCta.title}
                         </span>
                     </div>
-                    <span className="text-[10px] text-slate-400 font-mono tracking-wider hidden sm:inline-block">
+                    <span className="text-[10px] text-slate-400 font-mono tracking-wider hidden 2xl:inline-block">
                         {currentCta.sublabel}
                     </span>
                 </div>

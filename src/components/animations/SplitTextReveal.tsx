@@ -140,7 +140,7 @@ export const SplitTextReveal: React.FC<SplitTextRevealProps> = ({
     }
 
     // Recursive node splitter preserving custom JSX formatting (spans, gradients, etc.)
-    const renderNode = (node: React.ReactNode, keyPrefix: string): React.ReactNode => {
+    const renderNode = (node: React.ReactNode, keyPrefix: string, inheritedUnitClass = ""): React.ReactNode => {
         if (typeof node === "string") {
             if (mode === "chars") {
                 const characters = Array.from(node);
@@ -153,7 +153,7 @@ export const SplitTextReveal: React.FC<SplitTextRevealProps> = ({
                             key={`${keyPrefix}-c-${i}`}
                             className="inline-block overflow-hidden align-top leading-tight"
                         >
-                            <span className={`split-unit-inner inline-block will-change-transform ${wordClassName}`}>
+                            <span className={`split-unit-inner inline-block will-change-transform ${wordClassName} ${inheritedUnitClass}`.trim()}>
                                 {char}
                             </span>
                         </span>
@@ -173,7 +173,7 @@ export const SplitTextReveal: React.FC<SplitTextRevealProps> = ({
                         className="inline-block overflow-hidden align-top"
                         style={{ paddingBottom: "0.12em", marginBottom: "-0.12em" }}
                     >
-                        <span className={`split-unit-inner inline-block will-change-transform ${wordClassName}`}>
+                        <span className={`split-unit-inner inline-block will-change-transform ${wordClassName} ${inheritedUnitClass}`.trim()}>
                             {chunk}
                         </span>
                     </span>
@@ -182,15 +182,43 @@ export const SplitTextReveal: React.FC<SplitTextRevealProps> = ({
         }
 
         if (Array.isArray(node)) {
-            return node.map((child, idx) => renderNode(child, `${keyPrefix}-${idx}`));
+            return node.map((child, idx) => renderNode(child, `${keyPrefix}-${idx}`, inheritedUnitClass));
         }
 
         if (React.isValidElement(node)) {
-            const { children: childChildren, ...otherProps } = node.props as { children?: React.ReactNode; [key: string]: unknown };
+            const { children: childChildren, className: elemClassName, ...otherProps } = node.props as {
+                children?: React.ReactNode;
+                className?: string;
+                [key: string]: unknown;
+            };
+
+            // Forward background-clip: text gradients onto each inline-block split unit
+            // so Chromium renders gradient text instead of invisible transparent glyphs.
+            let nextElemClassName = elemClassName;
+            let nextInheritedClass = inheritedUnitClass;
+            if (typeof elemClassName === "string" && elemClassName.includes("bg-clip-text")) {
+                const tokens = elemClassName.split(/\s+/);
+                const gradientTokens: string[] = [];
+                const wrapperTokens: string[] = [];
+                for (const token of tokens) {
+                    if (/^(bg-gradient-|from-|via-|to-|bg-clip-text|text-transparent)/.test(token)) {
+                        gradientTokens.push(token);
+                    } else {
+                        wrapperTokens.push(token);
+                    }
+                }
+                nextElemClassName = wrapperTokens.join(" ");
+                nextInheritedClass = [inheritedUnitClass, ...gradientTokens].filter(Boolean).join(" ");
+            }
+
             return React.cloneElement(
                 node,
-                { ...otherProps, key: node.key || keyPrefix },
-                renderNode(childChildren, `${keyPrefix}-nested`)
+                {
+                    ...otherProps,
+                    ...(nextElemClassName !== undefined ? { className: nextElemClassName } : {}),
+                    key: node.key || keyPrefix,
+                },
+                renderNode(childChildren, `${keyPrefix}-nested`, nextInheritedClass)
             );
         }
 
